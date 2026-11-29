@@ -1,13 +1,3 @@
-cmake_minimum_required(VERSION 3.10)
-project(skalog)
-
-if(NOT SKALOG_NO_RLUTIL)
-include_directories(../external/rlutil)
-else()
-    message(STATUS "Disabled rlutil support")
-    add_compile_definitions(SKALOG_NO_RLUTIL)
-endif()
-
 file(GLOB_RECURSE SOURCES
     src/*.h
     src/*.cpp
@@ -16,4 +6,27 @@ file(GLOB_RECURSE SOURCES
 string(REGEX REPLACE "CMakeFiles/[^;]+;?" "" SOURCES "${SOURCES}")
 
 add_library(skalog ${SOURCES})
-set_property(TARGET skalog PROPERTY POSITION_INDEPENDENT_CODE ON)
+set_target_properties(skalog
+    PROPERTIES
+        POSITION_INDEPENDENT_CODE ON
+)
+target_compile_features(
+    skalog
+    PUBLIC
+        cxx_std_17
+)
+target_include_directories(
+    skalog
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
+        $<INSTALL_INTERFACE:include>
+)
+if(NOT SKALOG_NO_RLUTIL)
+    target_include_directories(
+        skalog
+        PRIVATE
+            $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/external/rlutil>
+    )
+else()
+    target_compile_definitions(skalog PRIVATE SKALOG_NO_RLUTIL)
+endif()
