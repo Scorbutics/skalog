@@ -13,6 +13,7 @@ set_target_properties(skalog
 target_compile_features(
     skalog
     PUBLIC
+        # Make it public so every consumer inherits at least C++17
         cxx_std_17
 )
 target_include_directories(
@@ -25,6 +26,7 @@ if(NOT SKALOG_NO_RLUTIL)
     target_include_directories(
         skalog
         PRIVATE
+            # rlutil is only used in a .cpp file, so it doesn't need to be public
             $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/external/rlutil>
     )
 else()
