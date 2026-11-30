@@ -10,12 +10,6 @@ set_target_properties(skalog
     PROPERTIES
         POSITION_INDEPENDENT_CODE ON
 )
-target_compile_features(
-    skalog
-    PUBLIC
-        # Make it public so every consumer inherits at least C++17
-        cxx_std_17
-)
 target_include_directories(
     skalog
     PUBLIC
